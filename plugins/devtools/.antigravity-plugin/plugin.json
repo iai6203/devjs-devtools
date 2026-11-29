@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "devtools",
+  "displayName": "Devtools",
+  "version": "0.0.2",
+  "description": "Conventional Commits, PR, issue, debug-log and other developer workflow skills",
+  "author": {
+    "name": "JaeSeok Kim",
+    "url": "https://github.com/iai6203"
+  },
+  "homepage": "https://github.com/iai6203/devjs-devtools",
+  "repository": "https://github.com/iai6203/devjs-devtools"
+}
