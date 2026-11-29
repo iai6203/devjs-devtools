@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tdd",
+  "displayName": "TDD",
+  "version": "0.1.5",
+  "description": "Readable executable test specifications and TDD phase safeguards",
+  "author": {
+    "name": "JaeSeok Kim",
+    "url": "https://github.com/iai6203"
+  },
+  "homepage": "https://github.com/iai6203/devjs-devtools",
+  "repository": "https://github.com/iai6203/devjs-devtools"
+}
