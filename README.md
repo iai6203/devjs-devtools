@@ -9,6 +9,7 @@
 | [`devtools`](#devtools) | 커밋·PR·이슈·squash 자동화, 디버그 로그 삽입 | Claude Code, GitHub Copilot CLI, Codex, Antigravity CLI |
 | [`tdd`](#tdd) | 사람이 승인할 수 있는 테스트 명세와 TDD 단계별 안전장치 | Claude Code, Pi Coding Agent, Codex, Antigravity CLI |
 | [`plannotator-tools`](#plannotator-tools) | 입력창 위에 Plannotator 실행 버튼 추가 | Claude Code (macOS / WSL2 Ubuntu) |
+| [`msg-yank`](#msg-yank) | 현재 세션의 원하는 메시지를 키보드로 골라 클립보드에 복사 | Claude Code (터미널) |
 
 ## 빠른 시작 (Claude Code)
 
@@ -19,6 +20,7 @@
 /plugin install devtools@devjs-devtools
 /plugin install tdd@devjs-devtools
 /plugin install plannotator-tools@devjs-devtools
+/plugin install msg-yank@devjs-devtools
 ```
 
 터미널에서는 같은 작업을 `claude plugin marketplace add ...`, `claude plugin install ...`로 할 수 있습니다.
@@ -140,9 +142,33 @@ claude plugin test plugins/plannotator-tools
 
 자동 테스트는 OS와 클립보드 호출을 모의하므로 실제 브라우저·OS 클립보드 동작 확인을 대체하지 않습니다.
 
+## msg-yank
+
+`/yank`를 입력하면 현재 세션의 메시지 목록 패널이 열리고, 키보드만으로 원하는 메시지를 골라 markdown 원문 그대로 클립보드에 복사합니다. 내장 `/copy`는 마지막 응답만 복사하지만, `/yank`는 대화의 어느 시점 메시지든 고를 수 있습니다.
+
+| 키 | 동작 |
+|---|---|
+| `↑` `↓` / `k` `j` | 메시지 이동 (열면 가장 최근 메시지에서 시작) |
+| `Enter` | 선택한 메시지를 복사하고 패널을 닫음 |
+| `Esc` | 패널 닫기 |
+
+- 목록은 대화 턴 단위로 묶입니다. 내 메시지가 굵게 턴의 머리에 오고, Claude 응답은 그 아래 `└ Claude`로 들여 씁니다.
+- 각 행은 markdown 기호를 걷어 낸 첫 줄, 코드블록 표시(`‹/›`), 글자 수를 보여 줍니다.
+- 패널 아래 미리보기 칸에 선택한 메시지의 첫 5줄과 글자 수·줄 수·코드블록 수를 보여 줍니다.
+- 텍스트가 있는 메시지만 최근 200개까지 보여 줍니다. 도구 호출·결과만 있는 메시지와 `/copy` 같은 명령 기록은 제외하고, 내 메시지에 자동으로 붙는 `<system-reminder>` 블록은 지우고 복사합니다.
+- 터미널에서 동작합니다. 복사는 내장 `/copy`와 같은 방식(클립보드 도구, 없으면 OSC 52)을 쓰므로 tmux에서는 `allow-passthrough` 설정이 필요할 수 있습니다.
+
+### 검증
+
+```bash
+claude plugin test plugins/msg-yank
+```
+
+자동 테스트는 세션 메시지와 클립보드 호출을 모의하므로, 실제 붙여 넣기는 직접 확인합니다.
+
 ## 다른 에이전트에서 사용
 
-`devtools`는 GitHub Copilot CLI, Codex, Antigravity CLI에서, `tdd`는 Pi Coding Agent, Codex, Antigravity CLI에서도 쓸 수 있습니다. (`plannotator-tools`는 Claude Code Mod 전용입니다.)
+`devtools`는 GitHub Copilot CLI, Codex, Antigravity CLI에서, `tdd`는 Pi Coding Agent, Codex, Antigravity CLI에서도 쓸 수 있습니다. (`plannotator-tools`와 `msg-yank`는 Claude Code Mod 전용입니다.)
 
 | 에이전트 | 대상 플러그인 | 설치 | 업데이트 |
 |---|---|---|---|
@@ -179,6 +205,10 @@ plugins/
   plannotator-tools/        # Claude Code Mod (macOS / WSL2 Ubuntu)
     .claude-plugin/plugin.json
     hooks/
+  msg-yank/                 # Claude Code Mod (/yank 메시지 복사)
+    .claude-plugin/plugin.json
+    hooks/
+    tests/
   tdd/                      # Claude Code + Pi + Codex + Antigravity 공용 패키지
     .antigravity-plugin/plugin.json
     .claude-plugin/plugin.json

@@ -1,0 +1,10 @@
+{
+  "name": "msg-yank",
+  "description": "Pick any message of this session with the keyboard and copy it to the clipboard (/yank)",
+  "version": "0.1.0",
+  "author": {
+    "name": "JaeSeok Kim",
+    "email": "iai6203@gmail.com"
+  },
+  "types": "./types/index.d.ts"
+}
