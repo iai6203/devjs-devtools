@@ -1,6 +1,6 @@
 {
   "name": "tdd",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Readable executable test specifications and TDD phase safeguards",
   "author": {
     "name": "JaeSeok Kim",
